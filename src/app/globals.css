@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-on-surface: var(--on-surface);
+  --color-muted: var(--muted);
+  --color-outline: var(--outline);
+  --color-accent: var(--accent);
+
+  --color-neo-pink: #ff6b9d;
+  --color-neo-yellow: #ffe156;
+  --color-neo-lime: #baff29;
+  --color-neo-purple: #bf9aff;
+  --color-neo-orange: #ff9f43;
+  --color-neo-blue: #59cfff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Defaults (overridden by JS via ThemeContext) ── */
+:root {
+  --surface: #ffffff;
+  --surface-alt: #f7f7f7;
+  --on-surface: #0a0a0a;
+  --muted: #6b6b6b;
+  --outline: #e0e0e0;
+  --accent: #0a0a0a;
+  --border-w: 1px;
+  --shadow-card: none;
+  --radius-card: 12px;
+  --about-bg: #f7f7f7;
+  --education-bg: #f7f7f7;
+  --certs-bg: #f7f7f7;
+  --neo-bg-pink: #ffffff;
+  --neo-bg-yellow: #ffffff;
+  --neo-bg-lime: #ffffff;
+  --neo-bg-purple: #ffffff;
+  --neo-bg-orange: #ffffff;
+  --neo-bg-blue: #ffffff;
+  --chip-border-w: 1px;
+  --chip-border-color: #e0e0e0;
+  --chip-shadow: none;
+  --chip-weight: 400;
+  --chip-radius: 20px;
+  --card-hover-shadow: none;
+}
+
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--surface);
+  color: var(--on-surface);
+}
+
+/* ── Font switch at threshold ── */
+html.genz-font body {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+/* ── Reusable card ── */
+.card {
+  border-width: var(--border-w);
+  border-style: solid;
+  border-color: var(--outline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  background-color: var(--surface);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Card hover — enabled by JS when intensity > 20 */
+html.neo-hover .card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--card-hover-shadow, var(--shadow-card));
+}
+
+/* ── Neo card colours (driven by CSS variables set in JS) ── */
+.neo-bg-pink   { background-color: var(--neo-bg-pink); }
+.neo-bg-yellow { background-color: var(--neo-bg-yellow); }
+.neo-bg-lime   { background-color: var(--neo-bg-lime); }
+.neo-bg-purple { background-color: var(--neo-bg-purple); }
+.neo-bg-orange { background-color: var(--neo-bg-orange); }
+.neo-bg-blue   { background-color: var(--neo-bg-blue); }
+
+/* ── Neo chips ── */
+.neo-chip {
+  border-width: var(--chip-border-w);
+  border-color: var(--chip-border-color);
+  box-shadow: var(--chip-shadow);
+  font-weight: var(--chip-weight);
+  border-radius: var(--chip-radius);
+}
+
+/* ── Theme slider ── */
+.theme-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #d4d4d4 0%,
+    #e8b4c8 45%,
+    #d4b8ff 55%,
+    #ff6b9d 100%
+  );
+}
+
+.theme-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--outline);
+  cursor: grab;
+  transition: transform 0.1s ease;
+}
+
+.theme-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.25);
+}
+
+.theme-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--outline);
+  cursor: grab;
+}
+
+.theme-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    #d4d4d4 0%,
+    #e8b4c8 45%,
+    #d4b8ff 55%,
+    #ff6b9d 100%
+  );
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--muted); border-radius: var(--radius-card); }
+
+/* ── Selection ── */
+::selection {
+  background-color: var(--accent);
+  color: var(--surface);
 }
